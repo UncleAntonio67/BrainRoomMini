@@ -1,0 +1,9 @@
+<view class="card" bindtap="onTap">
+  <view class="badge" style="background: {{accent}};">竞技</view>
+  <view class="title" style="color: {{accent}};">{{title}}</view>
+  <view class="desc">{{desc}}</view>
+  <view class="card-bottom">
+    <view class="online">在线对战</view>
+    <view class="arrow" style="background: {{accent}};">立即开始</view>
+  </view>
+</view>

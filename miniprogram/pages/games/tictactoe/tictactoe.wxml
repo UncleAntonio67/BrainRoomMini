@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="hero-card">
+    <view class="hero-title">井字棋</view>
+    <view class="hero-sub">{{mode === 'ai' ? '人机模式' : '联机模式'}} · 当前回合 {{currentTurn}}</view>
+    <view class="chips-row">
+      <text class="chip">我方 {{mySymbol}}</text>
+      <text class="chip" wx:if="{{winner}}">胜者 {{winner}}</text>
+      <text class="chip" wx:if="{{draw}}">平局</text>
+    </view>
+  </view>
+
+  <view class="board card">
+    <block wx:for="{{board}}" wx:for-item="row" wx:for-index="rIndex" wx:key="rIndex">
+      <view class="row">
+        <block wx:for="{{row}}" wx:for-index="cIndex" wx:key="cIndex">
+          <view class="cell" data-r="{{rIndex}}" data-c="{{cIndex}}" bindtap="onTapCell">{{item}}</view>
+        </block>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <button class="btn-secondary" bindtap="onBackRoom">{{mode === 'ai' ? '返回大厅' : '返回房间'}}</button>
+    <button class="btn-success" bindtap="onRestartAi" wx:if="{{mode === 'ai'}}">再来一局</button>
+    <button class="btn-primary" bindtap="onSettle" wx:if="{{mode !== 'ai' && (winner || draw) && !room.finishedBy}}">结算并记录分数</button>
+  </view>
+</view>

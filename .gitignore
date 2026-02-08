@@ -1,0 +1,24 @@
+# 微信开发者工具 临时文件与目录
+node_modules/
+miniprogram_npm/
+.DS_Store
+Thumbs.db
+
+# 编译产物与日志
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 个人/本地配置文件 (不应上传到代码库)
+project.private.config.json
+
+# 云函数依赖 (如果是本地安装的依赖)
+cloudfunctions/*/node_modules/
+
+# 操作系统临时文件
+.idea/
+.vscode/
+*.swp
+*.bak
+*.tmp

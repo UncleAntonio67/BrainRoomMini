@@ -1,0 +1,88 @@
+<view class="home-shell enter-anim landscape {{compact ? 'compact' : ''}}">
+  <view class="dynamic-island"></view>
+
+  <view class="screen-area">
+    <view class="left-pane">
+      <view class="glass user-card">
+        <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+        <view class="user-main">
+          <view class="name">{{nickName}}</view>
+          <view class="stats">
+            <view class="stat-chip">⚡ {{score}}</view>
+            <view class="stat-chip gold">$ {{coins}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="menu-grid">
+        <view class="glass menu-item" bindtap="onTapRank">排行榜</view>
+        <view class="glass menu-item" bindtap="onTapMenu">商城</view>
+        <view class="glass menu-item" bindtap="onTapMenu">福利</view>
+        <view class="glass menu-item" bindtap="onTapMenu">好友</view>
+      </view>
+
+      <view class="sign-box">
+        <view>
+          <view class="sign-title">每日签到</view>
+          <view class="sign-sub">今日奖励: 50 金币</view>
+        </view>
+        <view class="sign-action">领取</view>
+      </view>
+    </view>
+
+    <view class="right-pane">
+      <view class="glass notice-bar">
+        <view class="dot"></view>
+        <view class="notice-text">公告: S3 赛季“巅峰对决”正式开启，参与联机对战可得限时奖励。</view>
+      </view>
+
+      <scroll-view class="cards-scroll" scroll-x show-scrollbar="false" enable-flex="true">
+        <view class="cards-row">
+          <block wx:for="{{featuredGames}}" wx:key="code">
+            <view class="game-card {{item.bgClass}}" data-game="{{item.code}}" bindtap="onSelectGame">
+              <view class="card-tag">{{item.tag}}</view>
+              <view class="card-title">{{item.title}}</view>
+              <view class="card-desc">{{item.desc}}</view>
+              <view class="card-foot">
+                <view class="online">{{item.online}} 在线</view>
+                <view class="start">立即开始</view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="home-indicator"></view>
+
+  <view class="mode-mask" wx:if="{{showModeSelect}}">
+    <view class="mode-card">
+      <view class="mode-close" bindtap="closeModeSelect">×</view>
+      <view class="mode-title">{{selectedGameTitle}}</view>
+      <view class="mode-sub">Select Game Mode</view>
+      <view class="mode-grid">
+        <view class="mode-item pve" bindtap="onSelectPve">
+          <view class="mode-name">人机对战</view>
+          <view class="mode-desc">单人练习 / 挑战 AI</view>
+        </view>
+        <view class="mode-item pvp" bindtap="onSelectPvp">
+          <view class="mode-name">好友对决</view>
+          <view class="mode-desc">邀请微信好友联机</view>
+        </view>
+      </view>
+
+      <view class="mode-join" wx:if="{{selectedGameCode === 'gomoku' || selectedGameCode === 'billiards'}}">
+        <input
+          class="mode-room-input"
+          type="number"
+          maxlength="6"
+          placeholder="输入 6 位房间号"
+          value="{{roomNo}}"
+          bindinput="onRoomInput"
+        />
+        <button class="btn-primary mode-room-btn" bindtap="onJoinByCode" loading="{{joiningRoom}}">加入房间</button>
+      </view>
+    </view>
+  </view>
+</view>

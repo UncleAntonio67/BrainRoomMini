@@ -1,0 +1,84 @@
+<view class="pool-page enter-anim {{compact ? 'compact' : ''}}">
+  <canvas type="2d" id="billiardsCanvas" class="pool-canvas" bindtap="onCanvasAim"></canvas>
+
+  <view class="top-hud">
+    <view class="hud-left">
+      <button class="menu-btn" bindtap="onBack">‹</button>
+      <view class="player-pill">
+        <image class="avatar" src="{{meAvatar}}" mode="aspectFill"></image>
+        <view class="pill-main">
+          <view class="name-label">{{meName}}</view>
+          <view class="balls-row">
+            <view class="mini-ball" wx:for="{{meBalls}}" wx:key="*this"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="score-box glass">
+      <text class="score-vs">VS</text>
+      <text class="score-text">{{meScore}} : {{oppScore}}</text>
+    </view>
+
+    <view class="hud-right">
+      <view class="player-pill right">
+        <image class="avatar" src="{{oppAvatar}}" mode="aspectFill"></image>
+        <view class="pill-main">
+          <view class="name-label">{{oppName}}</view>
+          <view class="balls-row right">
+            <view class="mini-ball dark" wx:for="{{oppBalls}}" wx:key="*this"></view>
+          </view>
+        </view>
+      </view>
+      <button class="icon-btn" open-type="share" wx:if="{{mode === 'online' && room.status === 'playing'}}">…</button>
+    </view>
+  </view>
+
+  <view class="cue-showcase">
+    <view class="cue-stick"></view>
+  </view>
+
+  <view class="right-panel">
+    <view class="spin-ball"></view>
+
+    <view class="power-ruler glass">
+      <view class="ruler-lines">
+        <view class="line long" wx:for="{{rulerTicks}}" wx:key="*this"></view>
+      </view>
+      <view class="power-fill" style="height: {{power}}%;"></view>
+      <slider
+        class="power-slider"
+        vertical
+        min="0"
+        max="100"
+        value="{{power}}"
+        bindchange="onPowerChange"
+        bindchanging="onPowerChanging"
+        show-value="false"
+      />
+    </view>
+
+    <button class="hit-btn" bindtap="onShoot" loading="{{shooting}}" disabled="{{!canShoot || shooting}}">HIT</button>
+
+    <view class="fine-actions glass">
+      <button class="fine-btn" bindtap="onFineLeft">↺</button>
+      <text class="fine-text">微调</text>
+      <button class="fine-btn" bindtap="onFineRight">↻</button>
+    </view>
+
+    <button class="btn-gold restart-btn" bindtap="onRestartAi" wx:if="{{mode === 'ai'}}">重开</button>
+  </view>
+
+  <view class="bottom-tip glass">
+    <text>拖动力度条 / 点击微调来控制击球方向（{{angle}}°）</text>
+  </view>
+
+  <view class="logs glass" wx:if="{{logs.length && !compact}}">
+    <view class="log-head">战报</view>
+    <block wx:for="{{logs}}" wx:key="*this">
+      <view class="log-item">{{item}}</view>
+    </block>
+  </view>
+
+  <view class="winner" wx:if="{{winnerText}}">{{winnerText}}</view>
+</view>

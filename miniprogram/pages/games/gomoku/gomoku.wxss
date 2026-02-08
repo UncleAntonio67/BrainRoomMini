@@ -1,0 +1,201 @@
+.gomoku-layout {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  padding: 10rpx 12rpx;
+  box-sizing: border-box;
+  gap: 10rpx;
+  background: #151515;
+  overflow: hidden;
+}
+
+.left-player,
+.right-player {
+  width: 148rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+}
+
+.back-btn {
+  width: 88rpx;
+  height: 50rpx;
+  line-height: 50rpx;
+  margin: 0;
+  padding: 0;
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 20rpx;
+}
+
+.player-card {
+  width: 150rpx;
+  padding: 10rpx;
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1rpx solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.player-card.me {
+  border-color: rgba(0, 255, 136, 0.4);
+}
+
+.player-card.enemy {
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+.avatar {
+  width: 74rpx;
+  height: 74rpx;
+  border-radius: 16rpx;
+}
+
+.label {
+  margin-top: 8rpx;
+  color: #e2e8f0;
+  font-size: 18rpx;
+  text-align: center;
+}
+
+.timer-card {
+  width: 150rpx;
+  padding: 10rpx;
+  border-radius: 14rpx;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.timer-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 16rpx;
+}
+
+.timer-track {
+  margin-top: 8rpx;
+  height: 8rpx;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.timer-fill {
+  width: 75%;
+  height: 100%;
+  background: #00ff88;
+}
+
+.board-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.board-shell {
+  width: 540rpx;
+  height: 540rpx;
+  border-radius: 20rpx;
+  padding: 10rpx;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, rgba(220, 179, 92, 0.18), rgba(141, 110, 99, 0.1));
+  border: 1rpx solid rgba(220, 179, 92, 0.28);
+}
+
+.board-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 14rpx;
+  box-shadow: inset 0 0 30rpx rgba(0, 0, 0, 0.18);
+}
+
+.winner {
+  margin-top: 10rpx;
+  color: #ffd700;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.action-group {
+  display: flex;
+  gap: 8rpx;
+}
+
+.small-btn {
+  width: 64rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  margin: 0;
+  padding: 0;
+  font-size: 18rpx;
+}
+
+.restart-btn {
+  width: 140rpx;
+  height: 54rpx;
+  line-height: 54rpx;
+  margin: 0;
+  padding: 0;
+  font-size: 20rpx;
+}
+
+.gomoku-layout.compact {
+  padding: 8rpx 10rpx;
+  gap: 8rpx;
+}
+
+.gomoku-layout.compact .left-player,
+.gomoku-layout.compact .right-player {
+  width: 132rpx;
+  gap: 10rpx;
+}
+
+.gomoku-layout.compact .back-btn {
+  width: 78rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  font-size: 18rpx;
+}
+
+.gomoku-layout.compact .player-card,
+.gomoku-layout.compact .timer-card {
+  width: 128rpx;
+  padding: 8rpx;
+}
+
+.gomoku-layout.compact .avatar {
+  width: 62rpx;
+  height: 62rpx;
+}
+
+.gomoku-layout.compact .label,
+.gomoku-layout.compact .timer-text {
+  font-size: 16rpx;
+}
+
+.gomoku-layout.compact .board-shell {
+  width: 500rpx;
+  height: 500rpx;
+  padding: 8rpx;
+}
+
+.gomoku-layout.compact .small-btn {
+  width: 58rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  font-size: 16rpx;
+}
+
+.gomoku-layout.compact .restart-btn {
+  width: 128rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  font-size: 18rpx;
+}

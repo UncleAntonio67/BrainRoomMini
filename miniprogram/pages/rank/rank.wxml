@@ -1,0 +1,48 @@
+<view class="rank-page enter-anim {{compact ? 'compact' : ''}}">
+  <view class="left-col">
+    <view class="title-row">
+      <button class="back-btn" bindtap="onBack">返回</button>
+      <view class="title">全服荣耀榜</view>
+    </view>
+
+    <view class="podium">
+      <view class="podium-item second">
+        <image class="avatar" src="{{ranks[1].avatar}}" mode="aspectFill"></image>
+        <view class="step">2</view>
+        <view class="name">{{ranks[1].name}}</view>
+        <view class="score">{{ranks[1].score}}</view>
+      </view>
+
+      <view class="podium-item first">
+        <image class="avatar big" src="{{ranks[0].avatar}}" mode="aspectFill"></image>
+        <view class="step gold">1</view>
+        <view class="name gold">{{ranks[0].name}}</view>
+        <view class="score gold">{{ranks[0].score}}</view>
+      </view>
+
+      <view class="podium-item third">
+        <image class="avatar" src="{{ranks[2].avatar}}" mode="aspectFill"></image>
+        <view class="step">3</view>
+        <view class="name">{{ranks[2].name}}</view>
+        <view class="score">{{ranks[2].score}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="right-col glass">
+    <view class="list-title">百强名单</view>
+    <scroll-view scroll-y class="rank-list">
+      <block wx:for="{{ranks}}" wx:key="name">
+        <view class="rank-item {{item.isMe ? 'me' : ''}}">
+          <view class="idx">{{index + 1}}</view>
+          <image class="item-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="item-main">
+            <view class="item-name">{{item.name}}</view>
+            <view class="item-tag" wx:if="{{item.isMe}}">我</view>
+          </view>
+          <view class="item-score">{{item.score}}</view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+</view>

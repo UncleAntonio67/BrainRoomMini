@@ -1,0 +1,52 @@
+.login-page {
+  width: 100vw;
+  height: 100vh;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #121212;
+}
+
+.panel {
+  width: 520rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: #ffd700;
+  color: #332500;
+  font-size: 18rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.login-btn {
+  margin-top: 22rpx;
+}
+
+.login-page.compact .panel {
+  width: 480rpx;
+  padding: 20rpx;
+}
+
+.login-page.compact .title {
+  font-size: 34rpx;
+}
+
+.login-page.compact .sub {
+  font-size: 20rpx;
+}
+
+.login-page.compact .login-btn {
+  height: 62rpx;
+  line-height: 62rpx;
+  font-size: 22rpx;
+}

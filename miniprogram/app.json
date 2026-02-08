@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/lobby/lobby",
+    "pages/rank/rank",
+    "pages/room/room",
+    "pages/games/gomoku/gomoku",
+    "pages/games/billiards/billiards"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#111111",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "竞技对战",
+    "backgroundColor": "#1a1a1a",
+    "backgroundTextStyle": "light",
+    "pageOrientation": "landscape"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

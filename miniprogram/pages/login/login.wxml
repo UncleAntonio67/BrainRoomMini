@@ -1,0 +1,8 @@
+<view class="login-page enter-anim {{compact ? 'compact' : ''}}">
+  <view class="panel glass">
+    <view class="badge">WELCOME</view>
+    <view class="title">竞技登录</view>
+    <view class="sub">登录后可参与五子棋与策略桌球实时对战</view>
+    <button class="btn-primary login-btn" bindtap="onWechatLogin" loading="{{loading}}">微信一键登录</button>
+  </view>
+</view>

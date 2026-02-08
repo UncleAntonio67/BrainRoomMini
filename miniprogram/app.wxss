@@ -1,0 +1,118 @@
+page {
+  min-height: 100%;
+  background: #121212;
+  color: #f8fafc;
+  font-size: 28rpx;
+}
+
+.container {
+  position: relative;
+  padding: 26rpx;
+}
+
+.container::before {
+  content: '';
+  position: fixed;
+  top: -120rpx;
+  right: -120rpx;
+  width: 420rpx;
+  height: 420rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.12), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container::after {
+  content: '';
+  position: fixed;
+  bottom: -180rpx;
+  left: -180rpx;
+  width: 520rpx;
+  height: 520rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.08), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(14rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.14);
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 34rpx rgba(0, 0, 0, 0.38);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.sub {
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 24rpx;
+}
+
+.btn-primary {
+  color: #03130a;
+  border: none;
+  border-radius: 16rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00ff88, #00d47f 70%, #a9ff3f);
+}
+
+.btn-gold {
+  color: #332500;
+  border: none;
+  border-radius: 16rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffd700, #ffec99);
+}
+
+.btn-dark {
+  color: #e2e8f0;
+  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+}
+
+.chip-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  color: #00170c;
+  font-size: 20rpx;
+  font-weight: 700;
+  background: #00ff88;
+}
+
+.chip-gold {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  color: #3a2900;
+  font-size: 20rpx;
+  font-weight: 700;
+  background: #ffd700;
+}
+
+.enter-anim {
+  animation: fadeSlideIn 260ms ease-out;
+}
+
+@keyframes fadeSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

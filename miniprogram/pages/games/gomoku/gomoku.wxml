@@ -1,0 +1,32 @@
+<view class="gomoku-layout enter-anim landscape {{compact ? 'compact' : ''}}">
+  <view class="left-player">
+    <button class="back-btn" bindtap="onBack">返回</button>
+    <view class="player-card me">
+      <image class="avatar" src="{{selfAvatar}}" mode="aspectFill"></image>
+      <view class="label">我方（黑棋）</view>
+    </view>
+    <view class="timer-card">
+      <view class="timer-text">思考时间 00:45</view>
+      <view class="timer-track"><view class="timer-fill"></view></view>
+    </view>
+  </view>
+
+  <view class="board-area">
+    <view class="glass board-shell">
+      <canvas type="2d" id="gomokuCanvas" class="board-canvas" bindtap="onCanvasTap"></canvas>
+    </view>
+    <view class="winner" wx:if="{{winner}}">胜者：{{winner}}</view>
+  </view>
+
+  <view class="right-player">
+    <view class="player-card enemy">
+      <image class="avatar" src="{{oppAvatar}}" mode="aspectFill"></image>
+      <view class="label">{{mode === 'ai' ? 'AI（白棋）' : '对手（白棋）'}}</view>
+    </view>
+    <view class="action-group">
+      <button class="btn-dark small-btn">分享</button>
+      <button class="btn-dark small-btn">认输</button>
+    </view>
+    <button class="btn-gold restart-btn" bindtap="onRestartAi" wx:if="{{mode === 'ai'}}">重新开局</button>
+  </view>
+</view>
